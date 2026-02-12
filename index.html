@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le Secret de Lisbonne</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Lora', serif; /* Police élégante pour le message */
+            background: #fffafa;
+            color: #333;
+            text-align: center;
+        }
+        .container {
+            max-width: 600px;
+            width: 90%;
+            padding: 40px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.05);
+        }
+        input {
+            padding: 15px;
+            width: 80%;
+            font-size: 1.2rem;
+            border: 2px solid #ffccd5;
+            border-radius: 10px;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+        }
+        button {
+            padding: 12px 30px;
+            background: #ff4d6d;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+        button:hover { background: #c9184a; }
+
+        /* Le message caché */
+        #final-message {
+            display: none;
+            text-align: left;
+            line-height: 1.8;
+            font-size: 1.1rem;
+            animation: fadeIn 2s ease-in;
+        }
+        .heart { color: #ff4d6d; font-size: 2rem; text-align: center; display: block; margin: 20px 0; }
+        
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="password-section">
+        <h1>L'Énigme Finale</h1>
+        <p>Tu as récolté toutes les lettres durant ce voyage.<br>Quel est le mot secret qui nous unit ?</p>
+        <input type="text" id="pass-input" placeholder="MOT DE PASSE">
+        <br>
+        <button onclick="checkPassword()">Révéler le secret</button>
+    </div>
+
+    <div id="final-message">
+    <span class="heart">❤️</span>
+    <p>Héloïse,</p>
+    <p>
+        On s’est rencontrés à <strong>Lisbonne</strong> aux JMJ, il y a plus de 2 ans et demi. 
+        J’ai de suite accroché à ton petit caractère de microbe qui voulait absolument ses frites et son hamburger. 
+        Malheureusement, je suis parti en Corée… Mais, on a continué de parler, toi il était 2 heures du matin, 
+        moi 7h parfois. Oui, j’étais parfois relou je pense.
+    </p>
+    <p>
+        Puis peu après mon retour, on s’est lancés dans l’aventure. Pas toujours facile, mais de bons moments. 
+        Bruges, les Week-ends en Bretagne, en Bourgogne et bien sûr ces vacances italiennes. De si bons souvenirs.
+    </p>
+    <p>
+        Tu es la personne que j’aime, avec qui je veux grandir, avec qui je veux voir mes enfants grandir aussi. 
+        Je veux que tu continues de me faire des doigts d’honneur, je veux que tu continues d’être possessive, 
+        je veux que tu continues d’être à côté de moi, d’être toi. 
+    </p>
+    <p>
+        Je veux faire beaucoup de choses avec toi dans la vie et au moment où viendra mon heure, 
+        regarder ma vie et être fier de l’avoir passée à côté de mon microbe, ma langoustine et ma praline.
+    </p>
+    <p>
+        Je pense que j’aurai pleuré en disant tout ça donc regarde-moi quand tu es arrivée à ce mot :
+    </p>
+    <span class="heart">✨</span>
+</div>
+</div>
+
+<script>
+    function checkPassword() {
+        const input = document.getElementById('pass-input').value.trim().toUpperCase();
+        const message = document.getElementById('final-message');
+        const section = document.getElementById('password-section');
+
+        if (input === "LISBONNE") {
+            section.style.display = 'none';
+            message.style.display = 'block';
+            // Petit son ou effet si tu veux, mais la sobriété est mieux ici
+        } else {
+            alert("Ce n'est pas le bon mot... Réfléchis bien aux lettres collectées !");
+        }
+    }
+</script>
+
+</body>
+</html>
